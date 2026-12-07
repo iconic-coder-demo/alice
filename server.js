@@ -39,20 +39,44 @@ const json = (res, body) => {
   res.end(JSON.stringify(body));
 };
 
+const css = `*{box-sizing:border-box}body{margin:0;font:16px/1.5 "Helvetica Neue",Helvetica,Arial,sans-serif;color:#222}
+a{color:inherit;text-decoration:none}.wrap{max-width:1320px;margin:0 auto;padding:0 24px}
+.top{background:#232323;color:#fff}.row{display:flex;align-items:center;gap:40px;height:64px;font-size:15px}
+.logo{font:32px Didot,"Bodoni 72",Georgia,serif;letter-spacing:.06em;white-space:nowrap}.nav b{font-weight:600;letter-spacing:.05em}
+.search{margin-left:auto;background:#fff;color:#999;padding:10px 14px;width:340px}
+.avatar{background:#2b5f6b;border-radius:50%;width:34px;height:34px;display:grid;place-items:center;font-size:14px}
+.bag{position:relative}.bag i{position:absolute;top:-8px;right:-10px;background:#e2463d;border-radius:50%;font:11px/18px sans-serif;width:18px;text-align:center}
+.banner{background:#f4f4f4;text-align:center;font-weight:600;font-size:14px;padding:14px;letter-spacing:.03em}
+.crumbs{font-size:13px;color:#999;letter-spacing:.08em;margin:24px 0 16px}.crumbs b{color:#222;font-weight:400}
+.pdp{display:grid;grid-template-columns:2fr 1fr;gap:40px}.gallery{display:grid;grid-template-columns:1fr 1fr;gap:10px}.gallery img{width:100%}
+.brand{font-size:20px;font-weight:600;color:#555}h1{font-size:24px;margin:16px 0 8px}.price{font-size:26px}
+.size{border:1px solid #ccc;padding:14px 20px;margin:32px 0 20px}#msg{color:#2a8a4a;margin-top:12px}
+.btn{background:#42abc8;color:#fff;border:0;width:100%;padding:20px;font-weight:700;letter-spacing:.05em;font-size:15px;cursor:pointer}`;
+
+const bagIcon = '<svg width="24" height="28" viewBox="0 0 24 28" fill="none" stroke="#fff" stroke-width="2"><path d="M2 8h20v18H2z"/><path d="M7 8V6a5 5 0 0 1 10 0v2"/></svg>';
+
 const productPage = async (customerId) => {
   const [product, cart] = await Promise.all([bob(`/v1/products/${SKU}`), bob(`/v1/carts/${customerId}`)]);
   const count = cart.items.reduce((n, i) => n + i.quantity, 0);
-  return `<!doctype html><title>${product.name} by ${product.brand} | THE ICONIC</title>
-<body style="font-family:sans-serif;max-width:640px;margin:2rem auto">
-<header style="display:flex;justify-content:space-between"><b>THE ICONIC (demo)</b><span id="hi"></span><a href="/checkout/">Bag (<span id="bag">${count}</span>)</a></header>
-<img src="${BOB_API_PUBLIC_URL}${product.image}" alt="${product.name}" width="240">
-<h1>${product.name}</h1><p>${product.brand} · $${product.price.toFixed(2)}</p>
-<button id="add">ADD TO BAG</button> <span id="msg"></span>
+  const img = `<img src="${BOB_API_PUBLIC_URL}${product.image}" alt="${product.name}">`;
+  return `<!doctype html><title>${product.name} by ${product.brand} | THE ICONIC</title><style>${css}</style>
+<header class="top"><div class="wrap">
+  <div class="row nav"><a class="logo" href="/">THE ICONIC</a><b>WOMEN</b><b>MEN</b><b>KIDS</b><b>SPORT</b><b>BEAUTY</b><b>HOME</b>
+    <span class="search">Search for products, brands, or ...</span><span class="avatar" id="hi"></span>
+    <a class="bag" href="/checkout/">${bagIcon}<i id="bag">${count}</i></a></div>
+  <div class="row"><span>CHRISTMAS</span><span>NEW IN</span><span>BRANDS</span><span>CLOTHING</span><span>SHOES</span><span>ACCESSORIES</span><span>SALE</span></div>
+</div></header>
+<div class="banner">DEVBOX DEMO: TEST PRODUCTS ONLY — NO REAL ORDERS</div>
+<main class="wrap"><div class="crumbs"><b>WOMEN</b> / CLOTHING / ${product.brand.toUpperCase()}</div>
+<div class="pdp"><div class="gallery">${img}${img}</div><div>
+  <div class="brand">${product.brand} ›</div><h1>${product.name}</h1><div class="price">$${product.price.toFixed(2)}</div>
+  <div class="size">International One Size</div><button class="btn" id="add">ADD TO BAG</button><div id="msg"></div>
+</div></div></main>
 <script>
 const EVE = ${JSON.stringify(EVE_PUBLIC_URL)};
 const token = JSON.parse(decodeURIComponent(document.cookie.match(/eve_access=([^;]+)/)[1])).user.access_token;
 fetch(EVE + "/v1/customer/profile", { headers: { authorization: "Bearer " + token } })
-  .then((r) => r.json()).then((p) => (document.getElementById("hi").textContent = "Hi " + p.first_name));
+  .then((r) => r.json()).then((p) => (document.getElementById("hi").textContent = p.first_name[0] + p.last_name[0]));
 document.getElementById("add").onclick = async () => {
   const res = await fetch("/cart/addmulti/?nossl=true", {
     method: "POST",

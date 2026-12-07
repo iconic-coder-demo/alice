@@ -1,0 +1,13 @@
+services:
+  alice:
+    build: .
+    expose: ["8080"]
+    environment:
+      BACKEND_BOB_URL: http://bob-api:8080
+      EVE_PUBLIC_URL: ${EVE_PUBLIC_URL:-http://localhost:9104}
+      BOB_API_PUBLIC_URL: ${BOB_API_PUBLIC_URL:-http://localhost:9103}
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1:8080/health"]
+      interval: 5s
+      timeout: 3s
+      retries: 12

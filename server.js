@@ -48,7 +48,7 @@ a{color:inherit;text-decoration:none}.wrap{max-width:1320px;margin:0 auto;paddin
 .bag{position:relative}.bag i{position:absolute;top:-8px;right:-10px;background:#e2463d;border-radius:50%;font:11px/18px sans-serif;width:18px;text-align:center}
 .banner{background:#f4f4f4;text-align:center;font-weight:600;font-size:14px;padding:14px;letter-spacing:.03em}
 .crumbs{font-size:13px;color:#999;letter-spacing:.08em;margin:24px 0 16px}.crumbs b{color:#222;font-weight:400}
-.pdp{display:grid;grid-template-columns:2fr 1fr;gap:40px}.gallery{display:grid;grid-template-columns:1fr 1fr;gap:10px}.gallery img{width:100%}
+.pdp{display:grid;grid-template-columns:2fr 1fr;gap:40px}.gallery{display:grid;grid-template-columns:1fr 1fr;gap:10px}.gallery img{width:100%}.gallery img+img{transform:scaleX(-1)}
 .brand{font-size:20px;font-weight:600;color:#555}h1{font-size:24px;margin:16px 0 8px}.price{font-size:26px}
 .size{border:1px solid #ccc;padding:14px 20px;margin:32px 0 20px}#msg{color:#2a8a4a;margin-top:12px}
 .btn{background:#42abc8;color:#fff;border:0;width:100%;padding:20px;font-weight:700;letter-spacing:.05em;font-size:15px;cursor:pointer}`;
@@ -67,7 +67,7 @@ const productPage = async (customerId) => {
   <div class="row"><span>CHRISTMAS</span><span>NEW IN</span><span>BRANDS</span><span>CLOTHING</span><span>SHOES</span><span>ACCESSORIES</span><span>SALE</span></div>
 </div></header>
 <div class="banner">DEVBOX DEMO: TEST PRODUCTS ONLY — NO REAL ORDERS</div>
-<main class="wrap"><div class="crumbs"><b>WOMEN</b> / CLOTHING / ${product.brand.toUpperCase()}</div>
+<main class="wrap"><div class="crumbs"><b>MEN</b> / SHOES / ${product.brand.toUpperCase()}</div>
 <div class="pdp"><div class="gallery">${img}${img}</div><div>
   <div class="brand">${product.brand} ›</div><h1>${product.name}</h1><div class="price">$${product.price.toFixed(2)}</div>
   <div class="size">International One Size</div><button class="btn" id="add">ADD TO BAG</button><div id="msg"></div>
@@ -92,8 +92,8 @@ document.getElementById("add").onclick = async () => {
 
 const routes = [
   ["GET", /^\/health$/, (req, res) => json(res, { status: "ok" })],
-  ["GET", /^\/$/, (req, res) => res.writeHead(302, { location: "/test-product-1-900000001.html" }).end()],
-  ["GET", /^\/test-product-1-900000001\.html$/, async (req, res) => html(res, await productPage(session(req, res)))],
+  ["GET", /^\/$/, (req, res) => res.writeHead(302, { location: "/power-laces-self-lacing-sneaker-900000001.html" }).end()],
+  ["GET", /^\/power-laces-self-lacing-sneaker-900000001\.html$/, async (req, res) => html(res, await productPage(session(req, res)))],
   ["GET", /^\/cart\/?$/, async (req, res) => json(res, await bob(`/v1/carts/${session(req, res)}`))],
   ["POST", /^\/cart\/addmulti\/?$/, async (req, res) => {
     let data = "";
